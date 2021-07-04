@@ -47,7 +47,8 @@ export default function Weather({ temp, condition, description, humidity, name, 
         <Text style={styles.name}>{name}, {country}</Text>
       </View>
       <View style={styles.secondContainer}>
-        <img src={`http://openweathermap.org/img/wn/${img}@2x.png`} height="200px" />
+        <img src={`http://openweathermap.org/img/wn/${img}@2x.png`} alt="icon" height="200px" />
+        {/* change img : error on ios simulator */}
         <Text style={styles.temp}>{temp}°</Text>
       </View>
       <View style={styles.thirdContainer}>
@@ -88,8 +89,7 @@ const styles = StyleSheet.create({
   temp: {
     color: "white",
     fontSize: 40,
-    marginTop: -40,
-    marginBottom: 20
+    marginTop: -50
   },
   description: {
     color: "white",
@@ -104,12 +104,13 @@ const styles = StyleSheet.create({
   secondContainer: {
     justifyContent: "center",
     alignItems: "center",
+    marginTop: -50,
     flex: 1
   },
   thirdContainer: { 
     flex: 1,
     justifyContent: "flex-start",
     alignItems: "flex-start",
-    marginLeft: 50
+    marginLeft: 60
   },
 })

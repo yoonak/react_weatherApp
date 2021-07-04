@@ -23,7 +23,8 @@ export default class extends React.Component {
     } = await axios.get(`http://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${Api}&units=metric`)
     //'Api' is a personal api key 
 
-    const timestampFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(timestamp)
+    const timestampFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(timestamp) 
+    // change format : error on android device
     
     this.setState({
       isLoading: false,
