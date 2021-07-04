@@ -5,6 +5,8 @@ import Loading from "./Loading";
 import * as Location from "expo-location";
 import Api from "./api";
 import Weather from "./Weather";
+import 'intl';
+import 'intl/locale-data/jsonp/en';
 
 export default class extends React.Component {
   state = {

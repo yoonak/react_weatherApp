@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, View, Text, StatusBar } from "react-native";
+import { StyleSheet, View, Text, StatusBar, Image } from "react-native";
 import PropTypes from "prop-types";
 import { LinearGradient } from 'expo-linear-gradient';
 
@@ -36,6 +36,7 @@ const weatherOptions = {
   }
 }
 export default function Weather({ temp, condition, description, humidity, name, country, date, img, feels_like }) {
+  const imgUri = {uri: "http://openweathermap.org/img/wn/"+img+"@2x.png"}
   return (
     <LinearGradient
         // Background Linear Gradient
@@ -47,12 +48,11 @@ export default function Weather({ temp, condition, description, humidity, name, 
         <Text style={styles.name}>{name}, {country}</Text>
       </View>
       <View style={styles.secondContainer}>
-        <img src={`http://openweathermap.org/img/wn/${img}@2x.png`} alt="icon" height="200px" />
-        {/* change img : error on ios simulator */}
-        <Text style={styles.temp}>{temp}°</Text>
+        <Image source={imgUri} style={styles.image} />
+        <Text style={styles.temp}>{temp}&deg;C</Text>
       </View>
       <View style={styles.thirdContainer}>
-        <Text style={styles.description}>Feels like {feels_like}°</Text>
+        <Text style={styles.description}>Feels like {feels_like}&deg;C</Text>
         <Text style={styles.description}>Humidity: {humidity}%</Text>
         <Text style={styles.description}>{condition}. {description}.</Text>
       </View>
@@ -81,19 +81,24 @@ const styles = StyleSheet.create({
     color: "white",
     marginBottom: 20
   },
+  image: {
+    width: 100,
+    height: 100,
+    marginTop: 20
+  },
   name: {
     color: "white",
-    fontSize: 34,
-    fontWeight: "600"
+    fontSize: 30,
+    fontWeight: "500"
   },
   temp: {
     color: "white",
-    fontSize: 40,
-    marginTop: -50
+    fontSize: 30,
+    marginTop: -20
   },
   description: {
     color: "white",
-    fontSize: 23,
+    fontSize: 18,
     fontWeight: "500"
   },
   firstContainer: { 
@@ -111,6 +116,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "flex-start",
     alignItems: "flex-start",
-    marginLeft: 60
+    marginLeft: 80
   },
 })
